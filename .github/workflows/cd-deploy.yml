@@ -1,6 +1,12 @@
 name: Deploy
 
 on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Release commit SHA on master
+        required: true
+        type: string
   workflow_call:
     inputs:
       ref:
@@ -32,9 +38,25 @@ jobs:
           # Fetch all history for tags
           # https://github.com/actions/checkout/issues/1471#issuecomment-1755639487
 
-      - name: Replace everything but content with current release
+      - name: Validate dispatched release
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          RELEASE_REF: ${{ inputs.ref }}
         run: |
-          git worktree add ../release ${{ inputs.ref }}
+          if [[ "$GITHUB_REF" != "refs/heads/master" || ! "$RELEASE_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Deployments must be dispatched on master with a full release commit SHA"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$RELEASE_REF" HEAD; then
+            echo "::error::The release commit must be an ancestor of master"
+            exit 1
+          fi
+
+      - name: Replace everything but content with current release
+        env:
+          RELEASE_REF: ${{ inputs.ref }}
+        run: |
+          git worktree add -- ../release "$RELEASE_REF"
           rsync -a --exclude '.git' --exclude 'src/content' --delete ../release/ ./
 
       - name: Setup pnpm

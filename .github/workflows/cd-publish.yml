@@ -12,10 +12,15 @@ jobs:
     if: github.event.pull_request.merged == true && github.event.pull_request.head.ref == 'changeset-release/master'
     name: Publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
           # This makes Actions fetch all Git history so that Changesets can generate changelogs with the correct commits
           fetch-depth: 0
 
@@ -41,13 +46,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     outputs:
-      ref: ${{ github.ref }}
+      ref: ${{ steps.checkout.outputs.commit }}
       published: ${{ steps.changesets.outputs.published }}
 
   deploy-to-static-file-host:
-    name: Deploy to Static File Host
-    uses: ./.github/workflows/cd-deploy.yml
+    name: Dispatch deployment
     needs: publish
-    with:
-      ref: ${{ needs.publish.outputs.ref }}
-    if: ${{ needs.publish.outputs.published }}
+    if: ${{ needs.publish.outputs.published == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch deployment on master
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_REF: ${{ needs.publish.outputs.ref }}
+        run: gh workflow run cd-deploy.yml --ref master -f ref="$RELEASE_REF"
