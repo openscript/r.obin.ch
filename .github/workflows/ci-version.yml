@@ -30,7 +30,8 @@ jobs:
         uses: changesets/action@v2.1.2
         id: changesets
         with:
-          commit-message: "chore: publish new release"
+          # Keep the skip marker out of the master merge commit message.
+          commit-message: "chore: publish new release [skip ci]"
           pr-title: "chore: publish new release"
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
