@@ -1,5 +1,11 @@
 # r.obin.ch
 
+## 0.4.16
+
+### Patch Changes
+
+- d100efe: Remove `pull_request_target` trigger in workflows
+
 ## 0.4.15
 
 ### Patch Changes
