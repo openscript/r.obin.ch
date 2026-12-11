@@ -5,6 +5,9 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 jobs:
   version:
     name: Version
@@ -12,6 +15,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -26,12 +31,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      - name: Create GitHub App token
+        uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Create Release Pull Request
         uses: changesets/action@v2.1.2
         id: changesets
         with:
-          # Keep the skip marker out of the master merge commit message.
-          commit-message: "chore: publish new release [skip ci]"
+          github-token: ${{ steps.app-token.outputs.token }}
+          commit-message: "chore: publish new release"
           pr-title: "chore: publish new release"
-        env:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}

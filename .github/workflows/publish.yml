@@ -62,4 +62,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           RELEASE_REF: ${{ needs.publish.outputs.ref }}
-        run: gh workflow run cd-deploy.yml --ref master -f ref="$RELEASE_REF"
+        run: gh workflow run deploy.yml --ref master -f ref="$RELEASE_REF"

@@ -32,6 +32,6 @@ jobs:
   deploy-to-static-file-host:
     name: Deploy to Static File Host
     needs: fetch-latest-release
-    uses: ./.github/workflows/cd-deploy.yml
+    uses: ./.github/workflows/deploy.yml
     with:
       ref: ${{ needs.fetch-latest-release.outputs.ref }}
