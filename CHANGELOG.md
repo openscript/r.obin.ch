@@ -1,5 +1,12 @@
 # r.obin.ch
 
+## 0.4.17
+
+### Patch Changes
+
+- 16bdd9e: Skip CI on release pr
+- 677bd12: Add analytics.
+
 ## 0.4.16
 
 ### Patch Changes
