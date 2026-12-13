@@ -31,7 +31,7 @@ export const C = {
       EXCERPT_LENGTH: 200,
     },
     COMMENTS: {
-      HOST: "https://comments.obin.ch",
+      HOST: "https://remark42.obin.ch",
       SITE_ID: "r.obin.ch",
       ORIGINAL_URL: "https://r.obin.ch",
     },
