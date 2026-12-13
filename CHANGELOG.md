@@ -1,5 +1,11 @@
 # r.obin.ch
 
+## 0.4.18
+
+### Patch Changes
+
+- ed50a7e: Point the commenting widget to the new server.
+
 ## 0.4.17
 
 ### Patch Changes
