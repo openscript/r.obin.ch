@@ -253,7 +253,7 @@ importers:
         version: 24.0.1(rolldown@1.5.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       vfile:
         specifier: ^6.0.3
-        version: 6.0.3
+        version: 6.0.4
     devDependencies:
       '@anolilab/unplugin-favicons':
         specifier: ^6.0.0
@@ -3499,8 +3499,8 @@ packages:
   vfile-message@4.0.4:
     resolution: {integrity: sha512-66ycRswIkNmHH9PHku7ADtv5RVwgIrOcuv3J8Svz6h4qgGRrKVa+9/neuKyJZUXyOpYwLTvS+whZ4R2urHHgQg==}
 
-  vfile@6.0.3:
-    resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
+  vfile@6.0.4:
+    resolution: {integrity: sha512-bNnhcuoou15B37zccgE6qQcJBYx2mD0MRz7znHDXF7OjBMwPN3Gk5O2o3l8qMDK+7ZzjqbUme53dwhNIUklcBw==}
 
   vite@8.4.4:
     resolution: {integrity: sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ==}
@@ -4024,7 +4024,7 @@ snapshots:
       unist-util-remove-position: 5.0.0
       unist-util-visit: 5.2.0
       unist-util-visit-parents: 6.1.0
-      vfile: 6.0.3
+      vfile: 6.0.4
     transitivePeerDependencies:
       - supports-color
 
@@ -4633,7 +4633,7 @@ snapshots:
       unist-util-position-from-estree: 2.0.0
       unist-util-stringify-position: 4.0.0
       unist-util-visit: 5.2.0
-      vfile: 6.0.3
+      vfile: 6.0.4
     transitivePeerDependencies:
       - supports-color
 
@@ -5821,7 +5821,7 @@ snapshots:
       devlop: 1.1.0
       hast-util-from-parse5: 8.0.4
       parse5: 8.1.1
-      vfile: 6.0.3
+      vfile: 6.0.4
       vfile-message: 4.0.4
 
   hast-util-from-parse5@8.0.4:
@@ -5831,7 +5831,7 @@ snapshots:
       devlop: 1.1.0
       hastscript: 9.0.3
       property-information: 7.2.0
-      vfile: 6.0.3
+      vfile: 6.0.4
       vfile-location: 5.0.4
       web-namespaces: 2.0.1
 
@@ -5859,7 +5859,7 @@ snapshots:
       parse5: 8.1.1
       unist-util-position: 5.0.0
       unist-util-visit: 5.2.0
-      vfile: 6.0.3
+      vfile: 6.0.4
       web-namespaces: 2.0.1
       zwitch: 2.0.4
 
@@ -6299,7 +6299,7 @@ snapshots:
       trim-lines: 3.0.1
       unist-util-position: 5.0.0
       unist-util-visit: 5.2.0
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   mdast-util-to-markdown@2.2.6:
     dependencies:
@@ -6749,7 +6749,7 @@ snapshots:
       nlcst-to-string: 4.0.0
       unist-util-modify-children: 4.0.0
       unist-util-visit-children: 3.0.0
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   parse5@8.1.1:
     dependencies:
@@ -6841,7 +6841,7 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.11
       estree-util-build-jsx: 3.0.1
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   recma-jsx@1.0.1(acorn@8.19.2):
     dependencies:
@@ -6857,14 +6857,14 @@ snapshots:
       '@types/estree': 1.0.11
       esast-util-from-js: 2.0.1
       unified: 11.0.5
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   recma-stringify@1.0.0:
     dependencies:
       '@types/estree': 1.0.11
       estree-util-to-js: 2.0.0
       unified: 11.0.5
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   regex-recursion@6.0.2:
     dependencies:
@@ -6889,7 +6889,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       hast-util-raw: 9.2.2
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   rehype-recma@1.0.0:
     dependencies:
@@ -6946,7 +6946,7 @@ snapshots:
       '@types/mdast': 4.0.4
       mdast-util-to-hast: 13.2.2
       unified: 11.0.5
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   remark-smartypants@3.1.0:
     dependencies:
@@ -7315,7 +7315,7 @@ snapshots:
       extend: 3.0.2
       is-plain-obj: 4.1.0
       trough: 2.2.0
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   unifont@1.1.0:
     dependencies:
@@ -7420,14 +7420,14 @@ snapshots:
   vfile-location@5.0.4:
     dependencies:
       '@types/unist': 3.0.3
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   vfile-message@4.0.4:
     dependencies:
       '@types/unist': 3.0.3
       unist-util-stringify-position: 4.0.0
 
-  vfile@6.0.3:
+  vfile@6.0.4:
     dependencies:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
